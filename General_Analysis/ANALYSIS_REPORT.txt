@@ -1,0 +1,166 @@
+================================================================================
+TITANIC DATASET CLASSIFICATION ANALYSIS REPORT
+================================================================================
+
+1. DATASET OVERVIEW
+--------------------------------------------------------------------------------
+Total Records: 891
+Total Features: 13
+Target Variable: Survived (0 = Not Survived, 1 = Survived)
+
+Survival Distribution:
+  - Survived: 342 (38.38%)
+  - Not Survived: 549 (61.62%)
+
+2. KEY DATA INSIGHTS
+--------------------------------------------------------------------------------
+The Titanic dataset provides information about passengers aboard the RMS Titanic,
+which sank on April 15, 1912. This dataset is valuable for:
+
+  • Understanding survival patterns based on passenger characteristics
+  • Analyzing the impact of socio-economic status (Pclass) on survival
+  • Examining gender and age-based survival rates
+  • Studying family relationships and their effect on survival
+
+Key Findings from Exploratory Analysis:
+  • Gender Impact: Females had significantly higher survival rates
+  • Class Impact: First-class passengers had better survival chances
+  • Age Impact: Children had higher survival rates
+  • Family Size: Small families (2-4 members) had better survival rates
+
+3. METHODOLOGY
+--------------------------------------------------------------------------------
+Data Preprocessing:
+  • Missing value imputation (Age: median, Embarked: mode, Fare: median)
+  • Feature engineering (FamilySize, IsAlone, Title extraction)
+  • Categorical encoding (Sex, Embarked, Title)
+  • Feature scaling (StandardScaler for K-NN and Naive Bayes)
+
+Classification Algorithms:
+  1. Naïve Bayes (Gaussian): Probabilistic classifier based on Bayes' theorem
+  2. K-Nearest Neighbors (K=5): Instance-based learning algorithm
+  3. Decision Tree (max_depth=5): Tree-based classifier with interpretable rules
+
+Evaluation:
+  • 10-Fold Cross-Validation for robust performance estimation
+  • Train-Test Split (80-20) for final evaluation
+  • Metrics: Accuracy, Precision, Recall, F1-Score
+
+4. PERFORMANCE RESULTS
+--------------------------------------------------------------------------------
+
+NAIVE BAYES
+----------------------------------------
+Test Set Performance:
+  • Accuracy:  0.7933
+  • Precision: 0.7162
+  • Recall:    0.7681
+  • F1-Score:  0.7413
+
+10-Fold Cross-Validation Performance:
+  • Accuracy:  0.7969 (+/- 0.0553)
+  • Precision: 0.7182
+  • Recall:    0.7749
+  • F1-Score:  0.7454
+
+Confusion Matrix (Test Set):
+  [[89 21]
+ [16 53]]
+
+K-NN
+----------------------------------------
+Test Set Performance:
+  • Accuracy:  0.8268
+  • Precision: 0.7969
+  • Recall:    0.7391
+  • F1-Score:  0.7669
+
+10-Fold Cross-Validation Performance:
+  • Accuracy:  0.8137 (+/- 0.0627)
+  • Precision: 0.7750
+  • Recall:    0.7251
+  • F1-Score:  0.7492
+
+Confusion Matrix (Test Set):
+  [[97 13]
+ [18 51]]
+
+DECISION TREE
+----------------------------------------
+Test Set Performance:
+  • Accuracy:  0.7598
+  • Precision: 0.7407
+  • Recall:    0.5797
+  • F1-Score:  0.6504
+
+10-Fold Cross-Validation Performance:
+  • Accuracy:  0.8036 (+/- 0.0860)
+  • Precision: 0.7909
+  • Recall:    0.6637
+  • F1-Score:  0.7218
+
+Confusion Matrix (Test Set):
+  [[96 14]
+ [29 40]]
+
+5. ALGORITHM PERFORMANCE EXPLANATION
+--------------------------------------------------------------------------------
+
+NAÏVE BAYES:
+Strengths:
+  • Fast training and prediction
+  • Works well with small datasets
+  • Handles probabilistic predictions naturally
+  • Less prone to overfitting
+
+Weaknesses:
+  • Assumes feature independence (often violated in real data)
+  • May not capture complex feature interactions
+  • Performance depends on distribution assumptions
+
+K-NEAREST NEIGHBORS (K-NN):
+Strengths:
+  • Simple and intuitive algorithm
+  • No training phase (lazy learning)
+  • Can capture non-linear decision boundaries
+  • Effective for local pattern recognition
+
+Weaknesses:
+  • Sensitive to feature scaling (addressed with StandardScaler)
+  • Computationally expensive for large datasets
+  • Performance depends on choice of K
+  • Sensitive to irrelevant features
+
+DECISION TREE:
+Strengths:
+  • Highly interpretable (can visualize decision rules)
+  • Handles both numerical and categorical data
+  • Captures non-linear relationships
+  • No need for feature scaling
+  • Provides feature importance rankings
+
+Weaknesses:
+  • Prone to overfitting (mitigated with max_depth=5)
+  • Can create biased trees with imbalanced data
+  • Small variations in data can lead to different trees
+  • May not generalize well without pruning
+
+6. CONCLUSION
+--------------------------------------------------------------------------------
+Best Performing Algorithm: K-NN
+  • Cross-Validation F1-Score: 0.7492
+  • Cross-Validation Accuracy: 0.8137
+
+Overall Assessment:
+All three algorithms demonstrated reasonable performance on the Titanic dataset.
+The choice of algorithm depends on specific requirements:
+  • For interpretability: Decision Tree
+  • For speed: Naïve Bayes
+  • For balanced performance: K-NN (with proper scaling)
+
+The 10-fold cross-validation results provide more reliable performance estimates
+than single train-test splits, accounting for variance in data splitting.
+
+================================================================================
+END OF REPORT
+================================================================================
